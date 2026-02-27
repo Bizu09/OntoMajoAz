@@ -1,0 +1,2376 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#/"
+     xml:base="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#/"
+     xmlns:maj="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academicYearOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academicYearOf">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#refersToAcademicYear"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#appointmentHeldBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#appointmentHeldBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#holdsAppointment"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#assignedToUnit -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#assignedToUnit">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#colleagueOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#colleagueOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#councilOfClass -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#councilOfClass">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasClassCouncil -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasClassCouncil">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasMember -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasMember">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#memberOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasNominationAct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasNominationAct">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nominationActOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasSubUnit -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasSubUnit">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#subUnitOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasUnit -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasUnit">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#holdsAppointment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#holdsAppointment">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issuedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issuedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issuesDocument"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issuesDocument -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issuesDocument"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#memberOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#memberOf">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#assignedToUnit"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasClassCouncil"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#holdsAppointment"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nominationActOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nominationActOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#refersToAcademicYear -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#refersToAcademicYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#reportsTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#reportsTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#subUnitOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#subUnitOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#validDuring -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#validDuring">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#withinSchool -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#withinSchool">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academicYearLabel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academicYearLabel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#address -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#address">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Building"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#documentTitle -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#documentTitle">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#endDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#endDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasEmail">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <owl:propertyDisjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitName"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasSurname -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasSurname">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hoursPerWeek -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hoursPerWeek">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issueDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#issueDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#protocolNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#protocolNumber">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#schoolName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#schoolName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#startDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#startDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitEmail">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#unitName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Employee"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicOffice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicOffice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeAssistant -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeAssistant">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeOffice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeOffice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeStaff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeStaff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AntiBullyingLead -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AntiBullyingLead">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasNominationAct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#refersToAcademicYear"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#withinSchool"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Building -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Building">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ChemistryDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ChemistryDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CivicEducationCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CivicEducationCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinatorAppointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinatorAppointment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinator"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinator"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncilMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncilMember">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#memberOf"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CollaboratorStaff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CollaboratorStaff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommittee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommittee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommitteeMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommitteeMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DepartmentAppointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DepartmentAppointment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#assignedToUnit"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHead -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHead">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LeadershipRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHeadAppointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHeadAppointment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHead"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalAnimator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalAnimator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeamMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeamMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document">
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElecLab -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElecLab">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElectrDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElectrDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Employee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Employee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeamMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeamMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#EvaluationBoard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#EvaluationBoard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ExecutiveBoard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ExecutiveBoard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ExternalCollaborator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ExternalCollaborator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ForeignLanguagesDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ForeignLanguagesDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GuaranteeBoard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GuaranteeBoard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HROffice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HROffice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HumanitiesDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HumanitiesDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ITLab -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ITLab">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeamMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeamMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InstitutionalPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InstitutionalPlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegulationPolicy"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeamMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeamMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutor">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutorAppointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutorAppointment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutor"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IntershipCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IntershipCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#KeyStaffMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#KeyStaffMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LanguageCertificationsCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LanguageCertificationsCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LawDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LawDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LeadershipRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LeadershipRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LinguisticLab -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LinguisticLab">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MathsPhysicsDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MathsPhysicsDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MechanicsDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MechanicsDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrientationCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrientationCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#PEDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#PEDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Principal -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Principal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LeadershipRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RecordingSecretary -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RecordingSecretary">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegistrarOffice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegistrarOffice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegulationPolicy -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegulationPolicy">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Document"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ReligionDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ReligionDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SafetyCoordinator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SafetyCoordinator">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoardHead -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoardHead">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBusinessManager -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBusinessManager">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LeadershipRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Office"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagementAppointment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagementAppointment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#assignedToUnit"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagement"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolSectretary -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolSectretary">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeamMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeamMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ScienceDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ScienceDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsTeacher -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsTeacher">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Student -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Student">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacher -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacher">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacherAssignment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacherAssignment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hasRole"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacher"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Employee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolGoverningBody"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoardMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoardMember">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#memberOf"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoard"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GovernanceRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingAssignment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingAssignment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachingRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrganizationalUnit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechnicalAssistant -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechnicalAssistant">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechnicalStaff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechnicalStaff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TelecomLab -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TelecomLab">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Lab"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommittee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommittee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommitteeMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommitteeMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommittee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommittee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeamOrCommittee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommitteeMember -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommitteeMember">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#FunctionRole"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IT&amp;TelecomDepartment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IT&amp;TelecomDepartment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Department"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academic_office -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academic_office">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicOffice"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitEmail>AQIS01400C@istruzione.it</maj:unitEmail>
+        <maj:unitName>Segreteria didattica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#administrative_office -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#administrative_office">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeOffice"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitEmail>AQIS01400C@istruzione.it</maj:unitEmail>
+        <maj:unitName>Segreteria Amministrativa</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_classcoordinator_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_classcoordinator_3E_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it"/>
+        <maj:hasNominationAct rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_class_coordinator_3E_2025_2026"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_coordinator"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:reportsTo rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_cannizzaro_ds_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-31</maj:endDate>
+        <maj:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-01</maj:startDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_internshiptutor_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_internshiptutor_3E_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it"/>
+        <maj:hasNominationAct rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_internship_tutor_3E_2025_2026"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_tutor"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#internship_team"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:reportsTo rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_internship_coordinator_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-31</maj:endDate>
+        <maj:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-01</maj:startDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_subjectteacher_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_buzzelli_subjectteacher_3E_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_subject_teacher"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:hoursPerWeek rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18</maj:hoursPerWeek>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_cannizzaro_ds_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_cannizzaro_ds_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_cannizzaro_valentina"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_principal"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-09-01</maj:startDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_fracassi_school_business_manager_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_fracassi_school_business_manager_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#avv_fracassi_cristina"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_business_manager"/>
+        <maj:reportsTo rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_cannizzaro_ds_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2013-09-01</maj:startDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_internship_coordinator_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_internship_coordinator_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_coordinator"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_montanile_deputyhead_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_montanile_deputyhead_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Appointment"/>
+        <maj:appointmentHeldBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_montanile_mariantonietta"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_deputy_head"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:reportsTo rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_cannizzaro_ds_2025_2026"/>
+        <maj:withinSchool rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-09-01</maj:startDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_montanile_meetingrecord_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#app_montanile_meetingrecord_3E_2025_2026">
+        <maj:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-01</maj:issueDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ata_cerasani_maria -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ata_cerasani_maria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ATAStaff"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#avv_fracassi_cristina -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#avv_fracassi_cristina">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <maj:hasEmail>dsga@iisavezzanomajorana.it</maj:hasEmail>
+        <maj:hasName>Cristina</maj:hasName>
+        <maj:hasSurname>Fracassi</maj:hasSurname>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AcademicYear"/>
+        <maj:academicYearLabel>2025/2026</maj:academicYearLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#chem_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#chem_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ChemistryDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Chimica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup"/>
+        <maj:councilOfClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_3E"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Classe 3E Informatica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_4E_it -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_4E_it">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Classe 4E Informatica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_5E_it -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_5E_it">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassGroup"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Classe 5E Informatica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_3E -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_3E">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+        <maj:hasClassCouncil rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_3E_it"/>
+        <maj:hasMember rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Consiglio di Classe di 3E</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_4E -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_4E">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+        <maj:councilOfClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_4E_it"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Consiglio di Classe di 4E</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_5E -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_5E">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncil"/>
+        <maj:councilOfClass rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_5E_it"/>
+        <maj:refersToAcademicYear rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Consiglio di Classe di 5E</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#couns_orient_committee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#couns_orient_committee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommittee"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione Orientamento</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#digital_team -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#digital_team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeam"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Team Digitale</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electr_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electr_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElectrDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Elettronica ed Elettrotecnica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElecLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio di Elettronica 1</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ElecLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio di Elettronica 2</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#erasmus_team -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#erasmus_team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeam"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione Erasmus</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#evaluation_board -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#evaluation_board">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#EvaluationBoard"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Comitato di Valutazione</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#executive_board -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#executive_board">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ExecutiveBoard"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Giunta Esecutiva</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#guarantee_board -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#guarantee_board">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#GuaranteeBoard"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Organo di Garanzia</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hr_office -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#hr_office">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HROffice"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitEmail>AQIS01400C@istruzione.it</maj:unitEmail>
+        <maj:unitName>Segreteria del Personale</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#humanities_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#humanities_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#HumanitiesDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Lettere e Storia</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#inclusion_team -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#inclusion_team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeam"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione Inclusione</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#institute_regulation_policy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#institute_regulation_policy">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegulationPolicy"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#internship_team -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#internship_team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeam"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione PCTO e FSL</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ITLab"/>
+        <maj:unitName>Laboratorio di Informatica 1</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ITLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio di Informatica 2</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ITLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio di Informatica 3</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_telecom_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_telecom_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IT&amp;TelecomDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Informatica e Telecomunicazioni</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#School"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#academic_office"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#administrative_office"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#internship_team"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_telecom_dept"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_board"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:hasUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#teachers_board"/>
+        <maj:schoolName>ITIS Ettore Majorana - Avezzano</maj:schoolName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#lang_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#lang_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ForeignLanguagesDepartment"/>
+        <maj:hasMember rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Lingue</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#law_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#law_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LawDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Diritto</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#linguistic_lab -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#linguistic_lab">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LinguisticLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio Linguistico</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Building"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_1"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#electronics_electrical_lab_2"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_1"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_2"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_lab_3"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#linguistic_lab"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_1"/>
+        <maj:hasSubUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_2"/>
+        <maj:address>Via Alcide de Gasperi, 1, 67051 Avezzano AQ</maj:address>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#maths_physics_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#maths_physics_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MathsPhysicsDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Matematica e Fisica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#mech_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#mech_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#MechanicsDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Meccanica</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#meeting_record_class_council_3E_september_2025 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#meeting_record_class_council_3E_september_2025">
+        <maj:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-27</maj:issueDate>
+        <maj:unitName>Verbale del Consiglio di Classe 3E - settembre</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_class_coordinator_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_class_coordinator_3E_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct"/>
+        <maj:issuedBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:validDuring rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:documentTitle>Incarico di Coordinatore di Classe della 3E</maj:documentTitle>
+        <maj:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-25</maj:issueDate>
+        <maj:protocolNumber>123456</maj:protocolNumber>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_internship_tutor_3E_2025_2026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#nomination_act_internship_tutor_3E_2025_2026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#NominationAct"/>
+        <maj:issuedBy rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:validDuring rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ay_2025_2026"/>
+        <maj:documentTitle>Incarico di Tutor PCTO per la classe 3E</maj:documentTitle>
+        <maj:issueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-10-18</maj:issueDate>
+        <maj:protocolNumber>67890</maj:protocolNumber>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#pe_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#pe_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#PEDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Scienze Motorie</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_buzzelli_benedetta">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher"/>
+        <maj:colleagueOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_montanile_mariantonietta"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_3E"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#lang_dept"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#teachers_board"/>
+        <maj:hasEmail>benedetta.buzzelli@iisavezzanomajorana.it</maj:hasEmail>
+        <maj:hasName>Benedetta</maj:hasName>
+        <maj:hasSurname>Buzzelli</maj:hasSurname>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_cannizzaro_valentina -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_cannizzaro_valentina">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Person"/>
+        <maj:assignedToUnit rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:hasEmail>dirigente@iisavezzanomajorana.it</maj:hasEmail>
+        <maj:hasName>Valentina</maj:hasName>
+        <maj:hasSurname>Cannizzaro</maj:hasSurname>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_montanile_mariantonietta -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#prof_montanile_mariantonietta">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Teacher"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#class_council_3E"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#it_telecom_dept"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana"/>
+        <maj:memberOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#teachers_board"/>
+        <maj:hasEmail>mariantonietta.montanile@iisavezzanomajorana.it</maj:hasEmail>
+        <maj:hasName>Mariantonietta</maj:hasName>
+        <maj:hasSurname>Montanile</maj:hasSurname>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#registrar_office -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#registrar_office">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RegistrarOffice"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitEmail>AQIS01400C@istruzione.it</maj:unitEmail>
+        <maj:unitName>Ufficio Protocollo</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#religion_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#religion_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ReligionDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Religione</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_administrative_assistant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_administrative_assistant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AdministrativeAssistant"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_antibullying_lead -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_antibullying_lead">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#AntiBullyingLead"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_civic_education_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_civic_education_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CivicEducationCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCoordinator"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+        <maj:hasRole rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_coordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_council_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_class_council_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ClassCouncilMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_counseling_orientation_committee_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_counseling_orientation_committee_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#CounselingOrientationCommitteeMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_deputy_head -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_deputy_head">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DeputyHead"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_digital_animator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_digital_animator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalAnimator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_digital_team_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_digital_team_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#DigitalTeamMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_erasmus_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_erasmus_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_erasmus_team_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_erasmus_team_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ErasmusTeamMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_inclusion_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_inclusion_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_inclusion_team_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_inclusion_team_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InclusionTeamMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#IntershipCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_team_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_team_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTeamMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_tutor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_internship_tutor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InternshipTutor"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_key_staff_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_key_staff_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#KeyStaffMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_language_certifications_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_language_certifications_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#LanguageCertificationsCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_orientation_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_orientation_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#OrientationCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_principal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_principal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Principal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_recording_secretary -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_recording_secretary">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#RecordingSecretary"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_safety_coordinator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_safety_coordinator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SafetyCoordinator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_board_head -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_board_head">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoardHead"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_business_manager -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_business_manager">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#Role"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBusinessManager"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_secretary -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_secretary">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolSectretary"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_trip_team_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_school_trip_team_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeamMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_specialneeds_teacher -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_specialneeds_teacher">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsTeacher"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_subject_teacher -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_subject_teacher">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SubjectTeacher"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_teachers_board_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_teachers_board_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoardMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_technical_assistant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_technical_assistant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechnicalAssistant"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_three_year_educational_offer_plan_committee_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_three_year_educational_offer_plan_committee_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommitteeMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_timetable_committee_member -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#role_timetable_committee_member">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommitteeMember"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_board -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_board">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolBoard"/>
+        <maj:unitName>Consiglio d&apos;Istituto</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#school_management_majorana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolManagement"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitEmail>AQIS01400C@istruzione.it</maj:unitEmail>
+        <maj:unitName>Dirigenza ITIS Majorana</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#schooltrip_team -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#schooltrip_team">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SchoolTripTeam"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione gite e viaggi d&apos;istruzione</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#science_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#science_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ScienceDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Scienze</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#specialneeds_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#specialneeds_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#SpecialNeedsDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di sostegno</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#teachers_board -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#teachers_board">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TeachersBoard"/>
+        <maj:unitName>Collegio dei Docenti</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#tech_dept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#tech_dept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TechDepartment"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Dipartimento di Tecnologia e Disegno</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TelecomLab"/>
+        <maj:unitName>Laboratorio di Telecomunicazioni 1</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#telecom_lab_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TelecomLab"/>
+        <maj:subUnitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#main_building"/>
+        <maj:unitName>Laboratorio di Telecomunicazioni 2</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#timetable_committee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#timetable_committee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#TimetableCommittee"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione Orario</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#3YEducationalOfferPlan_2025_2028 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#3YEducationalOfferPlan_2025_2028">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#InstitutionalPlan"/>
+        <maj:unitName>Piano Triennale dell&apos;Offerta Formativa</maj:unitName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#3y_edu_offer_plan_committee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#3y_edu_offer_plan_committee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#ThreeYearEducationalOfferPlanCommittee"/>
+        <maj:unitOf rdf:resource="http://www.semanticweb.org/bibu/ontologies/2026/1/majoavezzano#itis_majorana_avezzano"/>
+        <maj:unitName>Commissione PTOF</maj:unitName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
